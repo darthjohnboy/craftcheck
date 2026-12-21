@@ -1,6 +1,6 @@
 # CraftCheck
 
-**Version 1.3.2** — a recipe inventory checker for Final Fantasy XI on
+**Version 1.3.3** — a recipe inventory checker for Final Fantasy XI on
 [Windower 4](https://www.windower.net/).
 
 Tell CraftCheck what you want to synth and it checks everything you own —
@@ -32,6 +32,8 @@ partial name matches more than one recipe, CraftCheck lists the matches.
 | `//cc add <name> = item xN, item xN` | Add or replace a custom recipe |
 | `//cc del <name>` | Delete a custom recipe |
 | `//cc skin <name>` | Switch the tracking panel skin: `default`, `ffxi`, `xiv`, or `ff1` |
+| `//cc update` | Check GitHub for an update now |
+| `//cc update auto on\|off` | Turn the daily auto-update check on or off |
 | `//cc help` | Command list in chat |
 
 Examples:
@@ -53,6 +55,23 @@ Examples:
 
 Ingredient names can be the full item name or the short name, and matching is
 case-insensitive.
+
+## Auto-update
+
+CraftCheck checks GitHub for a newer version once a day, about 15 seconds
+after it loads. If a newer version is found, it downloads the updated Lua
+files, keeps the previous copies as `.bak` files beside them, and reloads
+itself. Only the files listed in `update.txt` are touched — your custom
+recipes in `data/recipes.lua` are never overwritten by an update.
+
+- `//cc update` — check for an update right now.
+- `//cc update auto off` — turn the daily check off (`on` turns it back on).
+  The setting is stored in `data/update_state.txt`.
+
+Release checklist (for maintainers): bump `_addon.version` in
+`craftcheck.lua` **and** the `version` line in `update.txt` together, or
+clients will not see the update. Never add `data/recipes.lua` to
+`update.txt`.
 
 ## Notes
 

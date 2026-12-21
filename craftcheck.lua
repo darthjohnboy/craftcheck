@@ -1,5 +1,5 @@
 --[[
-CraftCheck v1.3.2
+CraftCheck v1.3.3
 Recipe-list based inventory checker for FFXI crafting (Windower 4).
 
 Commands:
@@ -7,6 +7,8 @@ Commands:
   //cc <recipe> [count]         check one recipe (default count 1)
   //cc add <name> = item xN, item xN   add/replace a recipe
   //cc del <name>               delete a recipe
+  //cc update                   check GitHub for an update now
+  //cc update auto on|off       daily auto-update on/off
   //cc help
 
 Recipes live in data/recipes.lua and can be edited by hand.
@@ -17,8 +19,20 @@ falling back to en (short name).
 
 _addon.name = 'CraftCheck'
 _addon.author = 'Bruno'
-_addon.version = '1.3.2'
+_addon.version = '1.3.3'
 _addon.commands = {'craftcheck', 'cc'}
+
+-- GitHub auto-update (updater.lua, shared module). Stub fallback so a
+-- missing/broken updater never stops CraftCheck loading.
+local updater_ok, updater = pcall(dofile, windower.addon_path .. 'updater.lua')
+if not updater_ok or type(updater) ~= 'table' then
+    updater = {
+        init = function() end,
+        command = function()
+            windower.add_to_chat(167, 'CraftCheck: updater.lua missing, auto-update unavailable.')
+        end,
+    }
+end
 
 local res = require('resources')
 local texts = require('texts')
@@ -247,8 +261,10 @@ windower.register_event('addon command', function(cmd, ...)
     elseif cmd == 'untrack' or cmd == 'hide' then
         track_name = nil
         panel:hide()
+    elseif cmd == 'update' then
+        updater.command(args)
     elseif cmd == 'help' then
-        windower.add_to_chat(207, 'CraftCheck: //cc list | //cc <recipe> [count] | //cc track <recipe> [count] | //cc untrack | //cc add <name> = item xN, ... | //cc del <name>')
+        windower.add_to_chat(207, 'CraftCheck: //cc list | //cc <recipe> [count] | //cc track <recipe> [count] | //cc untrack | //cc add <name> = item xN, ... | //cc del <name> | //cc update')
     else
         -- recipe name, optional trailing count
         local parts = {cmd}
@@ -300,4 +316,5 @@ end
 
 load_recipes()
 local bundled = load_all()
-windower.add_to_chat(207, string.format('CraftCheck v1.3.2 loaded, %d recipes. //cc help', bundled))
+windower.add_to_chat(207, string.format('CraftCheck v%s loaded, %d recipes. //cc help', _addon.version, bundled))
+updater.init{repo='craftcheck',version=_addon.version,reload_name='craftcheck',prefix='CraftCheck'}
