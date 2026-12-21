@@ -2,6 +2,8 @@
 
 > Because "I think I have the mats" is not a recipe.
 
+![CraftCheck in game](screenshot.png)
+
 **Version 1.3.3** — a recipe inventory checker for Final Fantasy XI on
 [Windower 4](https://www.windower.net/).
 
