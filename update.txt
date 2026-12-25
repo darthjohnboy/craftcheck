@@ -1,4 +1,4 @@
-version 1.3.3
+version 1.3.4
 craftcheck.lua craftcheck.lua
 updater.lua updater.lua
 data/allrecipes.lua data/allrecipes.lua

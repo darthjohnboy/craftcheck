@@ -4,7 +4,7 @@
 
 ![CraftCheck in game](screenshot.png)
 
-**Version 1.3.3** — a recipe inventory checker for Final Fantasy XI on
+**Version 1.3.4** — a recipe inventory checker for Final Fantasy XI on
 [Windower 4](https://www.windower.net/).
 
 Tell CraftCheck what you want to synth and it checks everything you own —

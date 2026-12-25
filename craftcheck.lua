@@ -19,7 +19,7 @@ falling back to en (short name).
 
 _addon.name = 'CraftCheck'
 _addon.author = 'Bruno'
-_addon.version = '1.3.3'
+_addon.version = '1.3.4'
 _addon.commands = {'craftcheck', 'cc'}
 
 -- GitHub auto-update (updater.lua, shared module). Stub fallback so a
